@@ -1,0 +1,237 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Main Page</title>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body{
+                font-family: 'poppins', sans-serif;
+                background-color:  #f4f3ff;
+                color: #2d2d3a;
+                min-height: 100vh;
+                padding: 30px 20px;
+            }
+
+            .container{
+                max-width: 8000px;
+                margin: 0 auto;
+            }
+
+            .header{
+                margin-bottom: 30px;
+                display: flex;
+                align-items: center;
+                gap: 16px;
+            }
+
+            .header h1{
+                font-size: 26px;
+                font-weight: 700;
+                color: #2d2d3a;
+            }
+
+            .header p{
+                font-size: 26px;
+                color: #8888aa;
+                margin-top: 2px;
+            }
+
+            .card{
+                background-color: #ffffff;
+                border-radius: 20px;
+                box-shadow: 0 4px 24px rgba(108, 99, 255, 0.10);
+                padding: 28px;
+                margin-bottom: 24px;
+                border: 1px solid #e2e0f0;
+            }
+            
+            .card-title{
+                font-size: 16px;
+                font-weight: 700;
+                color:  #2d2d3a;
+                margin-bottom: 20px;
+                padding-bottom: 14px;
+                border-bottom: 2px solid #e2e0f0;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .search-bar{
+                display: flex;
+                gap: 12px;
+                margin-bottom: 20px;
+                align-items: center;
+            }
+            
+            .search-input{
+                width: 100%;
+                padding: 11px 16px 11px 40px;
+                border: 2px solid #e2e0f0;
+                border-radius: 14px;
+                font-family: inherit;
+                outline: none;
+                background: white;
+                transition: border-color 0.2s;
+
+            }  
+
+            .search-input:focus{
+                border-color: #6c63ff;
+            }
+
+            .table-wrapper{
+                overflow-x: auto;
+            }
+
+            table{
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            thead th{
+                padding: 12px 16px;
+                text-align: left;
+                font-size: 12px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                color:white;
+                background: #6c63ff;
+                border-bottom: 2px solid #e2e0f0
+            }
+            thead th:first-child{
+                border-radius: 10px 0 0 10px;
+            }
+            thead th:last-child{
+                border-radius: 0 10px 10px 0;
+            }
+            tbody td{
+                text-align: left;
+                padding: 12px 16px;
+            }
+            tbody tr{
+                border-bottom: 1px solid #e2e0f0;
+                transition: background 0.15s;
+                border-radius: 10px 10px 10px 10px;
+                letter-spacing: 0.5px;
+                font-size: 10px;
+            }
+            tbody tr:hover{
+                background: #ede9ff; 
+            }
+            .btn-edit{
+                padding: 6px 14px;
+                background: #d9f7f5; 
+                color: #2ec4b6;
+                border: none;
+                border-radius: 8px;
+                font-size: 12px;
+                font-weight: 600;
+                cursor: pointer;
+                font-family: inherit;
+                transition: background 0.15s, transform 0.15s;
+            }
+            .btn-edit:hover{
+                background: #2ec4b6;
+                color: white;
+                transform: translateY(-1px);
+            }
+            .btn-delete{
+                padding: 6px 14px;
+                background:  #ffe0e6;
+                color:  #ff4d6d;
+                border: none;
+                border-radius: 8px;
+                font-size: 12px;
+                font-weight: 600;
+                cursor: pointer;
+                font-family: inherit;
+                transition: background 0.15s, transform 0.15s;
+            }
+
+            .btn-delete:hover{
+                background: #ff4d6d;
+                color: white;
+                transform: translateY(-1px);
+            }
+            .add{
+                text-align: right;
+            }
+            .add-product{
+                color: white;
+                background-color: #6c63ff;
+                border: none;
+                border-radius: 15px;
+                padding: 10px 9px;
+                margin-bottom: 10px;
+                font-family: inherit;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                cursor: pointer;
+
+
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <div>
+                    <h1>List Products</h1>
+                    <p>Check your products!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABEL DATA-->
+         <div class="card">
+            <div class="card-title">List Products</div>
+         </div>
+
+         <!-- Search dan Add Product-->
+          <div class="search-bar">
+            <input type="text" class="search-input" placeholder="Search products">
+          </div>
+          <div class="add">
+            <button class="add-product">Add Product</button>
+          </div>
+
+          <!--Tabel-->
+          <div class="table-wrapper">
+            <table>
+                <!-- Header Table-->
+                 <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Product Name</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                 </thead>
+                 <!-- Body Table-->
+                  <tbody>
+                    <td>1</td>
+                    <td>Baju Jersey</td>
+                    <td>10</td>
+                    <td>Rp 50.0000</td>
+                    <td>
+                        <button class="btn-edit">Edit</button>
+                        <button class="btn-delete">Delete</button>
+                    </td>
+                  </tbody>
+            </table>
+          </div>
+
+    </body>
+</html>

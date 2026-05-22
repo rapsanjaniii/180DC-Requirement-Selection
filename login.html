@@ -1,0 +1,214 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Login</title>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap');
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'poppins', sans-serif;
+            }
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                background-image: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1920&q=80');
+                background-repeat: no-repeat;
+                background-size: cover;
+                background-position: center;
+            }
+            .tabel {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: stretch;
+                height: auto;
+                width: 350px;
+                border-radius: 20px;
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                box-shadow: 2px 2px 7px 0;
+                border: 1px solid rgba(255, 255, 255, 0.5);
+                background: rgba(255, 255, 255, 0.15);
+                padding: 30px;
+                box-sizing: border-box;
+                gap: 15px;
+            }
+            h1 {
+                display: flex;
+                justify-content: center;
+                margin-bottom: 10px;
+                color: white;
+            }
+            h3 {
+                color: white;
+                width: 100%;
+                text-align: left;
+                margin: 0 0 5px 0;
+                padding: 0;
+                font-size: 20px;
+                text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            }
+            input {
+                border: none;
+                background: transparent;
+                border-bottom: 2px solid white;
+                outline: none;
+                color: white;
+                padding: 8px 0;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .input-group {
+                width: 100%;
+                gap: 6px;
+            }
+            input::placeholder {
+                color: rgba(255, 255, 255, 0.6);
+            }
+            button {
+                width: 100%;
+                padding: 12px;
+                border: none;
+                border-radius: 8px;
+                background: rgba(255, 255, 255, 0.3);
+                color: white;
+                font-size: 15px;
+                font-weight: bold;
+                cursor: pointer;
+                box-sizing: border-box;
+                margin-top: auto;
+            }
+            button:hover {
+                background: rgba(255, 255, 255, 0.5);
+                transition: 0.3s;
+            }
+            .copyright {
+                font-size: 10px;
+                text-align: center;
+                width: 100%;
+                margin-top: auto;
+                color: white;
+            }
+            .alert-box {
+                padding: 10px 14px;
+                border-radius: 8px;
+                font-size: 13px;
+                font-weight: 500;
+                display: none;
+            }
+            .alert-danger {
+                background: rgba(255, 60, 60, 0.3);
+                border: 1px solid rgba(255, 60, 60, 0.7);
+                color: #ffcccc;
+            }
+            .alert-success {
+                background: rgba(0, 200, 100, 0.3);
+                border: 1px solid rgba(0, 200, 100, 0.7);
+                color: #ccffdd;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <form id="loginForm">
+                <div class="tabel">
+                    <h1>Login</h1>
+
+                    <!-- Alert Box -->
+                    <div id="globalAlert" class="alert-box"></div>
+
+                    <div class="input-group">
+                        <h3>Email</h3>
+                        <input type="email" id="loginEmail" name="email" placeholder="example: user@gmail.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <h3>Password</h3>
+                        <input type="password" id="loginPassword" name="password" placeholder="minimal 8 karakter" required>
+                        <p id="error-login" style="color: #ff4d4d; font-size: 12px; margin-top: 5px; display: none;"></p>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" id="btnLogin">Continue</button>
+                    </div>
+
+                    <div>
+                        <p class="copyright">Copyright 2024</p>
+                    </div>
+                </div>
+            </form>
+        </header>
+
+        <script>
+            document.getElementById('loginForm').addEventListener('submit', async function(event) {
+                event.preventDefault();
+
+                const emailInput    = document.getElementById('loginEmail').value;
+                const passwordInput = document.getElementById('loginPassword').value;
+                const errorLogin    = document.getElementById('error-login');
+                const globalAlert   = document.getElementById('globalAlert');
+                const btnLogin      = document.getElementById('btnLogin');
+
+                // Reset pesan error
+                errorLogin.style.display  = 'none';
+                globalAlert.style.display = 'none';
+
+                // Disable tombol saat loading
+                btnLogin.disabled = true;
+                btnLogin.textContent = 'Loading...';
+
+                const BACKEND_URL = 'https://corsproxy.io/?https://test-180dc.vercel.app/api/v1/auth/login';
+
+                try {
+                    const response = await fetch(BACKEND_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            email: emailInput,
+                            password: passwordInput
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        // ✅ Simpan token & user ke localStorage
+                        localStorage.setItem('token', data.data?.token || data.token || '');
+                        localStorage.setItem('loggedInUser', JSON.stringify(data.data?.user || data.user || {}));
+
+                        globalAlert.textContent = 'Login Berhasil! Mengalihkan...';
+                        globalAlert.className = 'alert-box alert-success';
+                        globalAlert.style.display = 'block';
+
+                        // ✅ Redirect ke editproduct.html
+                        setTimeout(() => {
+                            window.location.href = 'editproduct.html';
+                        }, 1500);
+
+                    } else {
+                        let errorMessage = data.detail || data.message || 'Email atau password salah!';
+                        globalAlert.textContent = errorMessage;
+                        globalAlert.className = 'alert-box alert-danger';
+                        globalAlert.style.display = 'block';
+                    }
+
+                } catch (error) {
+                    globalAlert.textContent = 'Gagal terhubung ke server.';
+                    globalAlert.className = 'alert-box alert-danger';
+                    globalAlert.style.display = 'block';
+                    console.error('Fetch Error:', error);
+                } finally {
+                    btnLogin.disabled = false;
+                    btnLogin.textContent = 'Continue';
+                }
+            });
+        </script>
+    </body>
+</html>
